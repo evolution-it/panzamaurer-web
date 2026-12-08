@@ -59,7 +59,10 @@ export default async function NewsArticlePage({
     notFound()
   }
 
-  const articleImages = post.images?.map((img) => urlFor(img).width(700).auto('format').url()) ?? []
+  const articleImages = (post.images ?? []).flatMap((img) => {
+    if (!img || typeof img !== 'object' || !('asset' in img) || !img.asset) return []
+    return [urlFor(img).width(700).auto('format').url()]
+  })
 
   return (
     <div className='flex min-h-screen flex-col items-center'>
